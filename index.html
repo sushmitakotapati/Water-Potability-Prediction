@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Potability Prediction</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef5f9;
+            margin: 0;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #075985;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000015;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px;
+            border: 1px solid #bbb;
+            border-radius: 6px;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 22px;
+            background: #0284c7;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0369a1;
+        }
+
+        .result {
+            background: #e0f2fe;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .error {
+            color: #b91c1c;
+        }
+
+        @media (max-width: 600px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Water Potability Prediction</h1>
+    <p style="text-align:center;">
+        Machine Learning Based Water Quality Prediction
+    </p>
+
+    <div class="card">
+        <h2>Single Water Sample Prediction</h2>
+
+        <form action="/predict" method="POST">
+
+            <div class="grid">
+
+                <div>
+                    <label>pH</label>
+                    <input type="number" step="any" name="ph" required>
+                </div>
+
+                <div>
+                    <label>Hardness</label>
+                    <input type="number" step="any" name="Hardness" required>
+                </div>
+
+                <div>
+                    <label>Solids</label>
+                    <input type="number" step="any" name="Solids" required>
+                </div>
+
+                <div>
+                    <label>Chloramines</label>
+                    <input type="number" step="any" name="Chloramines" required>
+                </div>
+
+                <div>
+                    <label>Sulfate</label>
+                    <input type="number" step="any" name="Sulfate" required>
+                </div>
+
+                <div>
+                    <label>Conductivity</label>
+                    <input type="number" step="any" name="Conductivity" required>
+                </div>
+
+                <div>
+                    <label>Organic Carbon</label>
+                    <input type="number" step="any" name="Organic_carbon" required>
+                </div>
+
+                <div>
+                    <label>Trihalomethanes</label>
+                    <input type="number" step="any" name="Trihalomethanes" required>
+                </div>
+
+                <div>
+                    <label>Turbidity</label>
+                    <input type="number" step="any" name="Turbidity" required>
+                </div>
+
+            </div>
+
+            <button type="submit">Predict Water Potability</button>
+
+        </form>
+
+        {% if prediction is defined %}
+        <div class="result">
+            <h3>Prediction: {{ prediction }}</h3>
+            <p>Model confidence: {{ confidence }}%</p>
+            <p><strong>Note:</strong> This is an educational ML prediction,
+            not a certified water safety test.</p>
+        </div>
+        {% endif %}
+
+        {% if error %}
+        <p class="error">{{ error }}</p>
+        {% endif %}
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Batch CSV Prediction</h2>
+
+        <p>Upload a CSV file containing the 9 water quality features.</p>
+
+        <form action="/batch_predict" method="POST"
+              enctype="multipart/form-data">
+
+            <input type="file" name="file" accept=".csv" required>
+
+            <button type="submit">Upload and Predict</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
